@@ -95,6 +95,8 @@ describe("HomePage", () => {
     );
 
     expect(html).toContain("分配一个任务或提问任何问题...");
+    expect(html).not.toContain("home-prompt-suggestions");
+    expect(html).not.toContain(">提示</p>");
     expect(html).toContain('class="thread-toolbar__button" aria-label="展开右栏"');
     expect(html).toContain("添加图片和文件");
     expect(html).toContain("语音输入");

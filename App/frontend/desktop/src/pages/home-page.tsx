@@ -108,7 +108,6 @@ import {
   writePendingFirstEncounterTaskLaunch
 } from "./first-encounter-task-launch.js";
 import { HistoryDagPanel, type HistoryDagPanelState } from "./history-dag-panel.js";
-import { HomeStarterActions } from "./home-starter-actions.js";
 import { LlmProviderLogo } from "./llm-provider-logo.js";
 import { Mic, Pause, Plus, Send } from "./memory/memory-prototype-icons.js";
 import { resolveWorkspaceEnvironmentScope, useWorkspaceEnvironment } from "./use-workspace-environment.js";
@@ -2529,19 +2528,6 @@ export function HomePage() {
     }
   }
 
-  function selectHomeStarter(prompt: string) {
-    setSelectedComposerCommandForScope(chatScopeKey, null);
-    setCurrentComposerDraft(prompt);
-    setSlashMenuDismissed(true);
-    window.requestAnimationFrame(() => {
-      const input = inputRef.current;
-      if (!input) return;
-      resizeComposerInput(input);
-      input.focus();
-      input.setSelectionRange(prompt.length, prompt.length);
-    });
-  }
-
   /** Removes the selected command token while preserving the typed message. */
   function clearSelectedComposerCommand() {
     setSelectedComposerCommandForScope(chatScopeKey, null);
@@ -3354,11 +3340,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="home-empty-column home-empty-footer">
-            <HomeStarterActions scenarios={features.scenarios} onSelect={selectHomeStarter} />
-            <div className="home-empty-status-area">
-              {statusText && <p className="text-center text-xs text-text-ink/45 mt-4">{statusText}</p>}
-              <p className="text-center text-[11px] text-text-ink/40 mt-4">{t("home.notice")}</p>
-            </div>
+            {statusText && <p className="home-empty-connection-status" role="status">{statusText}</p>}
             <input ref={fileInputRef} type="file" accept={AGENT_MEDIA_ACCEPT} multiple hidden className="hidden" onChange={(event) => void selectMedia(event)} />
           </div>
         </section>
